@@ -1,6 +1,6 @@
 export default function AppHeader() {
   return (
-    <header className="flex items-center p-4 gap-4 border-b-1">
+    <header className="flex shrink-0 items-center gap-4 border-b p-4">
       <div className="bg-red-500 h-18 aspect-square">
         
       </div>

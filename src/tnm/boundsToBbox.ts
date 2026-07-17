@@ -3,7 +3,7 @@ import type { bounds } from "../types"
 // 4 digits are shown in the docs, this gives a accuracy of ~20-40 feet 
 // depending on your location
 const DIGITS = 4;
-function toDigits(x) {
+function toDigits(x: number) {
   return x.toFixed(DIGITS)
 }
 
