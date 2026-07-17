@@ -1,33 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
 :root {
-  /* TODO */
+  --gray-800: oklch(21% 0.006 285.885) ;
+  --gray-700: oklch(37.3% 0.034 259.733);
+  --gray-100: oklch(96.7% 0.001 286.375);
 }
 
 body {
-  margin: 0px;
+  background-color: var(--gray-800);
+  color: var(--gray-100);
+  font-family: Inter;
+  border-color: var(--gray-700);
 }
 
-#app-container {
-  display: grid;
-  grid-template-rows: 15rem 5remfr;
-  
+* {
+  border-color: inherit;
 }
 
-#main-map {
-  height: 60vh;
-  margin-right: 3rem;
-  margin-left: 3rem;
-}
+/* #header-logo {
+  background-color: brown;
+  border-radius: 5px;
+  height: 100px;
+  aspect-ratio: 1 / 1;
 
-#sidebar-container {
-  height: 100%;
-  width: 100%;
-}
-
-#sidebar-container h2 {
-  padding-left: 1em
-}
-
-
-#corners-form {
-  padding-left: 1em;
-}
+} */
