@@ -1,6 +1,13 @@
-export default function SidebarMenu() {
-  const CARDINAL_DIRECTIONS = ["North", "South", "East", "West"]
+import type { Dispatch, SetStateAction } from "react"
+import type { Extent } from "../types";
 
+interface SidebarMenuProps {
+  bounds: Extent,
+  setBounds: Dispatch<SetStateAction<Extent>>,
+}
+
+export default function SidebarMenu({bounds, setBounds}: SidebarMenuProps) {
+  const CARDINAL_DIRECTIONS: (keyof Extent)[] = ["north", "south", "east", "west"]
   return (
     <aside className="w-80 flex flex-col">
       {/* Title Strip */}
@@ -24,7 +31,7 @@ export default function SidebarMenu() {
         </div>
         <div className="grid grid-cols-2 grid-rows-2 border m-3">
           {CARDINAL_DIRECTIONS.map(dir => (
-            <ExtentInputBox name={ dir }/>
+            <ExtentInputBox key={dir} name={ dir } bounds={ bounds } setBounds={ setBounds }/>
           ))}
         </div>
       </div>
@@ -33,18 +40,27 @@ export default function SidebarMenu() {
 }
 
 // dont feel like putting this in a different file.
-function ExtentInputBox({ name }: extentInputBoxProps) {
+function ExtentInputBox({ name, bounds, setBounds, }: extentInputBoxProps) {
+  // helper function for updating one side of the bounds rectangle.
+  const updateBound = (item: keyof Extent, value: number) => {
+    setBounds({...bounds, [item]: value})
+  }
+
   return (
     <div className="flex border p-1">
       <label htmlFor={ name }>{ name }</label>
       <input
         name={ name } type="number" min="-80" max="180" 
         className="flex-1 pr-1 text-right [appearance:textfield] text-gray-400" 
+        onChange={(e) => (updateBound(name, Number(e.target.value)))}
+        // TODO: add validation for valid lat/lon
       />
     </div>
   )
 }
 
 interface extentInputBoxProps {
-  name: string;
+  name: keyof Extent,
+  bounds: Extent,
+  setBounds: Dispatch<SetStateAction<Extent>>,
 }

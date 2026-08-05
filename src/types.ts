@@ -1,12 +1,8 @@
-export type bounds = {
-    north: number,
-    east: number,
-    south: number,
-    west: number,
+export type Extent = {
+    north: number|null,
+    east: number|null,
+    south: number|null,
+    west: number|null,
 }
 
-export interface AppProps {
-  bounds: bounds | null,
-  setBounds: React.Dispatch<React.SetStateAction<bounds | null>>
-}
 
